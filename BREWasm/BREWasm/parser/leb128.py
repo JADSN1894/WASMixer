@@ -72,3 +72,37 @@ def decode_var_uint_from_data(data, size: int):
         if b & 0x80 == 0:
             return result, i + 1
     raise ErrUnexpectedEnd
+
+
+class _LEB128U:
+    @staticmethod
+    def encode(value: int) -> bytes:
+        if value < 0:
+            raise ValueError("LEB128U cannot encode negative values")
+        value = int(value)
+        out = bytearray()
+        while True:
+            byte = value & 0x7F
+            value >>= 7
+            if value == 0:
+                out.append(byte)
+                return bytes(out)
+            out.append(byte | 0x80)
+
+
+class _LEB128S:
+    @staticmethod
+    def encode(value: int) -> bytes:
+        value = int(value)
+        out = bytearray()
+        while True:
+            byte = value & 0x7F
+            value >>= 7
+            if (value == 0 and (byte & 0x40) == 0) or (value == -1 and (byte & 0x40) != 0):
+                out.append(byte)
+                return bytes(out)
+            out.append(byte | 0x80)
+
+
+LEB128U = _LEB128U()
+LEB128S = _LEB128S()

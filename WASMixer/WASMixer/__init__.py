@@ -1,5 +1,6 @@
 import copy
 import random
+import sys
 
 from WASMixer.obfuscator.core import CodeObfuscator
 from WASMixer.obfuscator.instruction_blocks import *

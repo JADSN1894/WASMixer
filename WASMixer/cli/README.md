@@ -1,16 +1,12 @@
 # WASMixer (CLI)
 ## Install dependencies
-**Requirements** 
-- Python `<= 3.10` (due to [cyleb](https://github.com/mosquito/cyleb128/blob/master/setup.py))
-    - via Pyenv
-        ```sh
-        pyenv install 3.10
-        pyenv local 3.10
-        ```
+**Requirements**
+- Python 3.16 (managed with uv)
+
 **Install**
 ```bash
-cd WASMixer #root of repository
-python install -e .
+cd WASMixer # root of repository
+uv sync
 ```
 ## Usage
 ```sh
