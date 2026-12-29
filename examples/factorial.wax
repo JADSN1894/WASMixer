@@ -1,0 +1,10 @@
+#[export = "factorial"]
+fn factorial(n: i32) -> i64 {
+    let result: i64 = 1;
+    let i: i32 = 1;
+    while i <=s n {
+        result = result * (i as i64_s);
+        i = i + 1;
+    }
+    result;
+}

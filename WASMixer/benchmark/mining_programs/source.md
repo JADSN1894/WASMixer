@@ -1,4 +1,0 @@
-deepminer
-mineray
-seismic
-yara 

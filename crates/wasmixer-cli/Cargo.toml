@@ -1,0 +1,21 @@
+[package]
+name = "wasmixer-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wasmixer"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+wasmixer = { path = "../wasmixer" }
+brewasm-core = { path = "../brewasm-core" }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+wasmparser.workspace = true

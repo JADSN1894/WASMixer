@@ -1,0 +1,17 @@
+[package]
+name = "wasmixer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+brewasm-core = { path = "../brewasm-core" }
+thiserror.workspace = true
+wasmparser.workspace = true
+wasm-encoder = { workspace = true, features = ["wasmparser"] }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+wasmparser.workspace = true

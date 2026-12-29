@@ -1,0 +1,11 @@
+#[export = "gcd"]
+fn gcd(a: i32, b: i32) -> i32 {
+    let x: i32 = a;
+    let y: i32 = b;
+    while y != 0 {
+        let t: i32 = x %s y;
+        x = y;
+        y = t;
+    }
+    x;
+}

@@ -1,0 +1,11 @@
+#[export = "is_palindrome"]
+fn is_palindrome(n: i32) -> i32 {
+    let reverse: i32 = 0;
+    let temp: i32 = n;
+    while temp != 0 {
+        let rem: i32 = temp %s 10;
+        reverse = reverse * 10 + rem;
+        temp = temp /s 10;
+    }
+    if reverse == n { 1; } else { 0; };
+}

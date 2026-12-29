@@ -1,0 +1,14 @@
+#[export = "is_prime"]
+fn is_prime(n: i32) -> i32 {
+    if n <s 2 {
+        return 0;
+    }
+    let i: i32 = 2;
+    while i <=s n /s 2 {
+        if n %s i == 0 {
+            return 0;
+        }
+        i = i + 1;
+    }
+    1;
+}
